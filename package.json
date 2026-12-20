@@ -1,0 +1,18 @@
+cd ~/Compilus || exit
+[ -f package.json ] && cp -a package.json package.json.bak
+cat > package.json <<'EOF'
+{
+  "name": "compilus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compilus — compilateur d'archives ZIP (Python standard)",
+  "scripts": {
+    "check": "python3 -m py_compile Compilus.py && echo '✓ syntaxe OK'",
+    "start": "python3 Compilus.py",
+    "dev": "python3 Compilus.py"
+  }
+}
+EOF
+npm install
+npm run check
+npm start
